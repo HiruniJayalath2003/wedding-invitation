@@ -55,10 +55,13 @@
         <div class="env-fold-right"></div>
         <div class="env-fold-bottom"></div>
 
-        <!-- Top flap -->
-        <div class="env-flap"></div>
+               <!-- Top flap -->
+        <div class="env-flap">
+          <span class="env-flap-monogram" aria-hidden="true">K &amp; D</span>
+        </div>
 
         <!-- Wax Seal -->
+                <!-- Wax Seal -->
         <button class="env-wax-seal" id="envWaxSeal" type="button" aria-label="Break wax seal">
           <svg viewBox="0 0 120 120" class="wax-svg" aria-hidden="true">
             <defs>
@@ -68,18 +71,28 @@
                 <stop offset="100%" stop-color="#a55566"/>
               </radialGradient>
             </defs>
+
             <!-- Scalloped wax base -->
             <path d="M60 6c8 0 13 6 20 8 8 2 16 0 22 6s4 14 8 21 10 11 10 19-6 13-10 20-2 15-8 21-14 4-22 6c-7 2-12 8-20 8s-13-6-20-8c-8-2-16 0-22-6s-4-14-8-21-10-11-10-19 6-13 10-20 2-15 8-21 14-4 22-6c7-2 12-8 20-8z"
-              fill="url(#waxGrad)" stroke="#934656" stroke-width="2"/>
+                  fill="url(#waxGrad)" stroke="#934656" stroke-width="2"/>
+
             <!-- Inner rings -->
             <circle cx="60" cy="60" r="39" fill="none" stroke="#f6d3d8" stroke-width="1.6" stroke-dasharray="2.5 3.5" opacity=".85"/>
             <circle cx="60" cy="60" r="32" fill="none" stroke="#f6d3d8" stroke-width="1.2" opacity=".7"/>
-            <!-- Laurel leaves -->
-            <path d="M38 66c-4-6-4-15 1-22M42 72c-5-4-7-12-4-18" stroke="#f6d3d8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <path d="M82 66c4-6 4-15-1-22M78 72c5-4 7-12 4-18" stroke="#f6d3d8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <!-- Interlocking rings -->
-            <circle cx="53" cy="60" r="11" fill="none" stroke="#fff0f2" stroke-width="2.2"/>
-            <circle cx="67" cy="60" r="11" fill="none" stroke="#fff0f2" stroke-width="2.2"/>
+
+       
+            <!-- Engraved initials: K & D -->
+            <text x="60" y="64"
+                  text-anchor="middle"
+                  dominant-baseline="middle"
+                  font-family="'Playfair Display', 'Cormorant Garamond', Georgia, serif"
+                  font-style="italic"
+                  font-weight="600"
+                  font-size="22"
+                  fill="#fff0f2"
+                  letter-spacing="1">
+              K &amp; D
+            </text>
           </svg>
         </button>
       </div>
