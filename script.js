@@ -7,14 +7,14 @@ const RSVP_CONFIG = {
       'https://docs.google.com/forms/d/e/1FAIpQLScSKouoAzpF-wZZhCNvCmaaro-U3iV_-z_J3D4fLueN0-HSMA/formResponse',
 
     entries: {
-      name:      'entry.2127866755',
+      name: 'entry.2127866755',
       attending: 'entry.1042755525',
-      guests:    'entry.158588034',
-      message:   'entry.1166630817'
+      guests: 'entry.158588034',
+      message: 'entry.1166630817'
     },
 
     attendingYesValue: 'Joyfully accepts',
-    attendingNoValue:  'Regretfully declines'
+    attendingNoValue: 'Regretfully declines'
   }
 };
 
@@ -75,10 +75,10 @@ const RSVP_CONFIG = {
    ============================================================ */
 (function countdown() {
   const target = new Date('2027-05-20T11:00:00+05:30').getTime();
-  const daysEl  = document.getElementById('cdDays');
+  const daysEl = document.getElementById('cdDays');
   const hoursEl = document.getElementById('cdHours');
-  const minsEl  = document.getElementById('cdMins');
-  const secsEl  = document.getElementById('cdSecs');
+  const minsEl = document.getElementById('cdMins');
+  const secsEl = document.getElementById('cdSecs');
 
   if (!daysEl) return;
 
@@ -171,17 +171,17 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
   const form = document.getElementById('rsvpForm');
   if (!form) return;
 
-  const nameInput    = document.getElementById('rsvpName');
-  const guestsInput  = document.getElementById('rsvpGuests');
-  const guestsField  = document.getElementById('guestsField');
+  const nameInput = document.getElementById('rsvpName');
+  const guestsInput = document.getElementById('rsvpGuests');
+  const guestsField = document.getElementById('guestsField');
   const messageInput = document.getElementById('rsvpMessage');
   const messageLabel = document.getElementById('messageLabel');
-  const errorEl      = document.getElementById('formError');
-  const submitBtn    = document.getElementById('submitBtn');
-  const successEl    = document.getElementById('rsvpSuccess');
-  const successName  = document.getElementById('successName');
-  const successMsg   = document.getElementById('successMessage');
-  const successNote  = document.getElementById('successNote');
+  const errorEl = document.getElementById('formError');
+  const submitBtn = document.getElementById('submitBtn');
+  const successEl = document.getElementById('rsvpSuccess');
+  const successName = document.getElementById('successName');
+  const successMsg = document.getElementById('successMessage');
+  const successNote = document.getElementById('successNote');
 
   const attendingRadios = form.querySelectorAll('input[name="attending"]');
 
@@ -250,13 +250,13 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
     const attendingText =
       data.attending === 'Yes'
         ? (cfg.attendingYesValue || 'Joyfully accepts')
-        : (cfg.attendingNoValue  || 'Regretfully declines');
+        : (cfg.attendingNoValue || 'Regretfully declines');
 
     const fields = {};
-    if (entries.name)      fields[entries.name]      = data.name;
+    if (entries.name) fields[entries.name] = data.name;
     if (entries.attending) fields[entries.attending] = attendingText;
-    if (entries.guests)    fields[entries.guests]    = data.attending === 'Yes' ? String(data.guests) : '0';
-    if (entries.message)   fields[entries.message]   = data.message || '';
+    if (entries.guests) fields[entries.guests] = data.attending === 'Yes' ? String(data.guests) : '0';
+    if (entries.message) fields[entries.message] = data.message || '';
 
     const hiddenForm = document.createElement('form');
     hiddenForm.action = url;
@@ -401,15 +401,15 @@ function createPetals(host, count, className) {
 (function initPetals() {
   const isSmall = window.matchMedia('(max-width: 700px)').matches;
 
-  createPetals(document.querySelector('.hero-petals'), isSmall ? 12 : 26, 'floater');
-  createPetals(document.getElementById('sitePetals'), isSmall ? 10 : 22, 's-floater');
+  createPetals(document.querySelector('.hero-petals'), isSmall ? 6 : 26, 'floater');
+  createPetals(document.getElementById('sitePetals'), isSmall ? 6 : 22, 's-floater');
 })();
 
 /* ============================================================
    💌 ENVELOPE INTRO
    ============================================================ */
 (function envelopeIntro() {
-  const intro   = document.getElementById('envIntro');
+  const intro = document.getElementById('envIntro');
   if (!intro) return;
 
   const waxSeal = document.getElementById('envWaxSeal');
