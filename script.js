@@ -1,17 +1,22 @@
 /* ============================================================
-   ⚙️  CONFIG — REPLACE THESE VALUES BEFORE GOING LIVE
+   ⚙️  CONFIG — GOOGLE FORM RSVP
    ============================================================ */
 const RSVP_CONFIG = {
-  // Host WhatsApp number in international format, digits only (no + or spaces)
-  whatsappNumber: '94761593096',
+  googleForm: {
+    formResponseUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLScSKouoAzpF-wZZhCNvCmaaro-U3iV_-z_J3D4fLueN0-HSMA/formResponse',
 
-  // Host email address (used for the mailto: fallback)
-  hostEmail: 'dilinilakshika977@gmail.com',
+    entries: {
+      name:      'entry.2127866755',
+      attending: 'entry.1042755525',
+      guests:    'entry.158588034',
+      message:   'entry.1166630817'
+    },
 
-  // Formspree endpoint (create a free form at https://formspree.io and paste it here)
-  // Example: 'https://formspree.io/f/abcdwxyz'
-  // If left empty, the form falls back to opening the guest's mail app.
-  formspreeEndpoint: ''
+    // Exact option text from your Google Form
+    attendingYesValue: 'Joyfully accepts',
+    attendingNoValue:  'Regretfully declines'
+  }
 };
 
 /* ---------- Calendar grid for May 2027 ---------- */
@@ -155,7 +160,7 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
 });
 
 /* ============================================================
-   RSVP FORM LOGIC
+   RSVP FORM LOGIC — GOOGLE FORMS ONLY
    ============================================================ */
 (function rsvpForm() {
   const form = document.getElementById('rsvpForm');
@@ -171,12 +176,25 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
   const successEl    = document.getElementById('rsvpSuccess');
   const successName  = document.getElementById('successName');
   const successMsg   = document.getElementById('successMessage');
-  const waAgain      = document.getElementById('waAgain');
   const successNote  = document.getElementById('successNote');
+  const waAgain      = document.getElementById('waAgain');
 
   const attendingRadios = form.querySelectorAll('input[name="attending"]');
 
-  /* --- Toggle guests + message label based on attending --- */
+  /* Hidden iframe target for Google Form POST */
+  function ensureHiddenIframe() {
+    let iframe = document.getElementById('gformTarget');
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.name = 'gform_target';
+      iframe.id = 'gformTarget';
+      iframe.style.display = 'none';
+      iframe.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(iframe);
+    }
+    return iframe;
+  }
+
   function getAttending() {
     const checked = form.querySelector('input[name="attending"]:checked');
     return checked ? checked.value : '';
@@ -200,7 +218,7 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
   attendingRadios.forEach(r => r.addEventListener('change', syncAttendingUI));
   syncAttendingUI();
 
-  /* --- Guest stepper --- */
+  /* Guest stepper */
   document.querySelectorAll('.step-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       let v = parseInt(guestsInput.value || '1', 10);
@@ -210,7 +228,6 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
     });
   });
 
-  /* --- Helpers --- */
   function showError(msg) {
     errorEl.textContent = msg;
     errorEl.classList.add('show');
@@ -220,82 +237,48 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
     errorEl.classList.remove('show');
   }
 
-  function buildPlainMessage(data) {
-    const lines = [
-      'Wedding RSVP — Kaushalya & Dilini',
-      'Date: Thursday, May 20, 2027',
-      '',
-      `Name: ${data.name}`,
-      `Attending: ${data.attending}`
-    ];
-    if (data.attending === 'Yes') {
-      lines.push(`Guests: ${data.guests}`);
-    }
-    if (data.message) {
-      lines.push('', `Message: ${data.message}`);
-    }
-    return lines.join('\n');
+  function submitToGoogleForm(data) {
+    const cfg = RSVP_CONFIG.googleForm || {};
+    const url = (cfg.formResponseUrl || '').trim();
+
+    if (!url) return Promise.resolve({ ok: false });
+
+    ensureHiddenIframe();
+
+    const entries = cfg.entries || {};
+    const attendingText =
+      data.attending === 'Yes'
+        ? (cfg.attendingYesValue || 'Joyfully accepts')
+        : (cfg.attendingNoValue  || 'Regretfully declines');
+
+    const fields = {};
+    if (entries.name)      fields[entries.name]      = data.name;
+    if (entries.attending) fields[entries.attending] = attendingText;
+    if (entries.guests)    fields[entries.guests]    = data.attending === 'Yes' ? String(data.guests) : '0';
+    if (entries.message)   fields[entries.message]   = data.message || '';
+
+    const hiddenForm = document.createElement('form');
+    hiddenForm.action = url;
+    hiddenForm.method = 'POST';
+    hiddenForm.target = 'gform_target';
+    hiddenForm.style.display = 'none';
+
+    Object.keys(fields).forEach(key => {
+      if (!key) return;
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = fields[key];
+      hiddenForm.appendChild(input);
+    });
+
+    document.body.appendChild(hiddenForm);
+    hiddenForm.submit();
+    setTimeout(() => hiddenForm.remove(), 1500);
+
+    return Promise.resolve({ ok: true });
   }
 
-  function buildWhatsAppMessage(data) {
-    const lines = [
-      '💍 *Wedding RSVP — Kaushalya & Dilini*',
-      '',
-      `👤 *Name:* ${data.name}`,
-      `✅ *Attending:* ${data.attending}`
-    ];
-    if (data.attending === 'Yes') {
-      lines.push(`👥 *Guests:* ${data.guests}`);
-    }
-    if (data.message) {
-      lines.push('', `💌 *Message:* ${data.message}`);
-    }
-    return lines.join('\n');
-  }
-
-  function buildWhatsAppUrl(data) {
-    const number = RSVP_CONFIG.whatsappNumber.replace(/\D/g, '');
-    return `https://wa.me/${number}?text=${encodeURIComponent(buildWhatsAppMessage(data))}`;
-  }
-
-  function buildMailtoUrl(data) {
-    const subject = encodeURIComponent(`Wedding RSVP — ${data.name}`);
-    const body = encodeURIComponent(buildPlainMessage(data));
-    return `mailto:${RSVP_CONFIG.hostEmail}?subject=${subject}&body=${body}`;
-  }
-
-  async function sendEmail(data) {
-    const endpoint = (RSVP_CONFIG.formspreeEndpoint || '').trim();
-
-    if (endpoint) {
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `Wedding RSVP — ${data.name}`,
-            name: data.name,
-            attending: data.attending,
-            guests: data.attending === 'Yes' ? data.guests : 0,
-            message: data.message || '(no message)',
-            event: 'Kaushalya & Dilini — May 20, 2027'
-          })
-        });
-        if (res.ok) return { ok: true, method: 'formspree' };
-      } catch (err) {
-        // fall through to mailto fallback
-      }
-    }
-
-    // Fallback: open the guest's mail client addressed to the host
-    window.location.href = buildMailtoUrl(data);
-    return { ok: true, method: 'mailto' };
-  }
-
-  /* --- Submit --- */
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearError();
@@ -324,38 +307,21 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
       guests = 0;
     }
 
-    const data = {
-      name,
-      attending,
-      guests,
-      message
-    };
+    const data = { name, attending, guests, message };
 
-    /* Open WhatsApp synchronously so popup blockers don't interfere */
-    const waUrl = buildWhatsAppUrl(data);
-    waAgain.href = waUrl;
-
-    let waOpened = false;
-    try {
-      const win = window.open(waUrl, '_blank', 'noopener');
-      waOpened = !!win;
-    } catch (err) {
-      waOpened = false;
-    }
-
-    /* Disable button while sending */
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
-    /* Send email (Formspree or mailto fallback) */
-    let emailResult = { ok: false, method: 'none' };
+    let result = { ok: false };
     try {
-      emailResult = await sendEmail(data);
+      result = await submitToGoogleForm(data);
     } catch (err) {
-      emailResult = { ok: false, method: 'error' };
+      result = { ok: false };
     }
 
-    /* Show success state */
+    /* Allow the hidden iframe POST to complete */
+    await new Promise(resolve => setTimeout(resolve, 600));
+
     form.style.display = 'none';
     successEl.classList.add('show');
 
@@ -364,20 +330,21 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
     if (attending === 'Yes') {
       successMsg.textContent =
         `We're delighted you can join us${guests > 1 ? ` with ${guests} guests` : ''}. ` +
-        `Your RSVP has been sent to the hosts.`;
+        `Your RSVP has been saved for the hosts.`;
     } else {
       successMsg.textContent =
         `Thank you for letting us know. We'll miss you, but we appreciate your wishes.`;
     }
 
-    if (waOpened && emailResult.ok) {
-      successNote.textContent = 'Your RSVP has been sent by email and WhatsApp.';
-    } else if (!waOpened && emailResult.ok) {
-      successNote.textContent = 'Your RSVP has been sent by email. Tap the button above to also message us on WhatsApp.';
-    } else if (waOpened && !emailResult.ok) {
-      successNote.textContent = 'WhatsApp is ready to send. The email could not be sent automatically — please contact the hosts directly if needed.';
-    } else {
-      successNote.textContent = 'Please tap the button above to send your RSVP on WhatsApp.';
+    if (successNote) {
+      successNote.textContent = result.ok
+        ? 'Your response has been recorded automatically.'
+        : 'Something went wrong. Please try again.';
+    }
+
+    /* Hide the old WhatsApp button if it still exists in the HTML */
+    if (waAgain) {
+      waAgain.style.display = 'none';
     }
   });
 })();
@@ -412,6 +379,7 @@ document.querySelector('.card')?.addEventListener('dblclick', () => {
     el.style.animation = '';
   });
 });
+
 /* ---------- Floating petals & hearts around the hero card ---------- */
 (function heroPetals() {
   const host = document.querySelector('.hero-petals');
@@ -434,4 +402,85 @@ document.querySelector('.card')?.addEventListener('dblclick', () => {
 
     host.appendChild(el);
   }
+})();
+/* ---------- Site-wide floating petals & hearts ---------- */
+(function sitePetals() {
+  const host = document.getElementById('sitePetals');
+  if (!host) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const isSmall = window.matchMedia('(max-width: 700px)').matches;
+  const count = isSmall ? 10 : 22;
+  const rand = (min, max) => Math.random() * (max - min) + min;
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 's-floater ' + (Math.random() < 0.3 ? 'heart' : 'petal');
+
+    el.style.setProperty('--x', rand(0, 100).toFixed(2) + '%');
+    el.style.setProperty('--size', rand(8, 18).toFixed(1) + 'px');
+    el.style.setProperty('--dur', rand(16, 30).toFixed(1) + 's');
+    el.style.setProperty('--delay', (-rand(0, 30)).toFixed(1) + 's');
+    el.style.setProperty('--sway', rand(2, 7).toFixed(1) + 'vw');
+
+    host.appendChild(el);
+  }
+})();
+
+/* ============================================================
+   ENVELOPE OPENING INTRO
+   ============================================================ */
+(function envelopeIntro() {
+  const intro = document.getElementById('envIntro');
+  if (!intro) return;
+
+  const waxSeal = document.getElementById('envWaxSeal');
+  const envelope = document.getElementById('envEnvelope');
+  const openBtn = document.getElementById('envOpenInvitation');
+
+  // Lock scroll while intro is showing
+  document.body.classList.add('env-locked');
+
+  function openEnvelope() {
+    if (intro.classList.contains('is-opened')) return;
+    intro.classList.add('is-opened');
+  }
+
+  function enterInvitation() {
+    intro.classList.add('env-hidden');
+    document.body.classList.remove('env-locked');
+
+    // Remove overlay after transition so it never blocks interaction
+    setTimeout(() => {
+      intro.remove();
+    }, 950);
+
+    // Smoothly scroll to top of invitation
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  waxSeal?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openEnvelope();
+  });
+
+  // Clicking anywhere on closed envelope also opens it
+  envelope?.addEventListener('click', () => {
+    if (!intro.classList.contains('is-opened')) openEnvelope();
+  });
+
+  // Keyboard support on envelope
+  envelope?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (!intro.classList.contains('is-opened')) openEnvelope();
+    }
+  });
+
+  // Stage 2 -> enter main invitation
+  openBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    enterInvitation();
+  });
 })();

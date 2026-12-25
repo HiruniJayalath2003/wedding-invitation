@@ -54,7 +54,7 @@ button, input, textarea { font: inherit; }
 .flower.top {
   top: -1.25em;
   left: -1.875em;
-  background-image: url('Wedding invitation (3).png');
+  background-image: url('Images/Wedding invitation (3).png');
   animation: driftTop 8s ease-in-out infinite alternate;
 }
 .flower.bottom {
@@ -62,7 +62,7 @@ button, input, textarea { font: inherit; }
   right: -1.875em;
   width: 18.75em;
   height: 18.75em;
-  background-image: url('Wedding invitation (1).png');
+  background-image: url('Images/Wedding invitation (1).png');
   animation: driftBottom 9s ease-in-out infinite alternate;
 }
 
@@ -443,182 +443,247 @@ button, input, textarea { font: inherit; }
 .add-cal svg { width: 16px; height: 16px; flex: 0 0 auto; }
 
 /* =========================================================
-   LOCATION SECTION
+/* =========================================================
+   LOCATION SECTION — CLEAN RECEPTION + MAP CARDS
    ========================================================= */
 .location-section {
   position: relative;
-  padding: clamp(3.5rem, 8vw, 6.5rem) 1.25rem clamp(4rem, 9vw, 7.5rem);
+  padding: clamp(3.5rem, 8vw, 6rem) 1.25rem clamp(4rem, 8vw, 6rem);
   display: flex;
   justify-content: center;
 }
 
-.location-inner { width: min(920px, 100%); text-align: center; }
-
-.location-layout {
-  margin-top: clamp(2rem, 4vw, 3rem);
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(1.6rem, 3.5vw, 3rem);
-  align-items: stretch;
-  text-align: left;
+.location-inner {
+  width: min(560px, 100%);
+  text-align: center;
 }
 
-.venue-plaque {
-  position: relative;
-  padding: clamp(1.6rem, 2.8vw, 2.3rem) clamp(1.2rem, 2.3vw, 1.9rem);
-  border-radius: 26px;
-  background: linear-gradient(150deg, #fffdf9 0%, #fdf3f6 100%);
-  box-shadow: 0 22px 50px rgba(120, 70, 90, .12), 0 2px 0 rgba(255, 255, 255, .8) inset;
+.loc-stack {
+  margin-top: clamp(1.8rem, 4vw, 2.5rem);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 1.4rem;
 }
-.venue-plaque::before {
+
+/* ---------- Pretty Card Base ---------- */
+.loc-card {
+  position: relative;
+  padding: clamp(1.8rem, 4.5vw, 2.4rem) clamp(1.3rem, 4vw, 2rem);
+  border-radius: 24px;
+  background: linear-gradient(155deg, #fffdf9 0%, #fdf3f6 100%);
+  border: 1px solid rgba(196, 164, 124, .45);
+  box-shadow:
+    0 18px 42px rgba(120, 70, 90, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .9);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Inner dashed frame */
+.loc-card::before {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px dashed rgba(212, 162, 76, .55);
-  border-radius: 20px;
+  border: 1px dashed rgba(212, 162, 76, .48);
+  border-radius: 18px;
   pointer-events: none;
 }
 
-.venue-pin {
-  width: 48px; height: 48px;
+/* Subtle corner ornament placeholders (optional to replace with PNG) */
+.loc-ornament {
+  position: absolute;
+  pointer-events: none;
+  opacity: .85;
+}
+.loc-ornament.top {
+  top: 10px; right: 10px;
+  width: 200px; height: 200px;
+  background: url('Images/Wedding invitation (7).png') center/contain no-repeat;
+  border-radius: 0;
+}
+.loc-ornament.bottom {
+  bottom: 10px; left: 10px;
+  width: 200px; height: 200px;
+  background: url('Images/Wedding invitation (8).png') center/contain no-repeat;
+  border-radius: 0;
+}
+
+
+
+/* Emblem */
+.venue-emblem {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.75rem;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 35% 30%, #ffd9e7 0%, #ef9ab5 50%, #d96e92 100%);
+  background: radial-gradient(circle at 35% 30%, #ffd9e7 0%, #ef9ab5 55%, #d96e92 100%);
   color: #fff;
   box-shadow:
     0 0 0 4px #fffdf9,
-    0 0 0 6px rgba(212, 162, 76, .5),
-    0 10px 20px rgba(190, 90, 125, .25);
-  margin-bottom: 0.95rem;
-  flex: 0 0 auto;
+    0 0 0 5px rgba(212, 162, 76, .45),
+    0 8px 18px rgba(190, 90, 125, .22);
 }
-.venue-pin svg { width: 22px; height: 22px; }
+.venue-emblem svg { width: 18px; height: 18px; }
 
-.venue-kicker {
-  font-size: 0.66rem;
-  letter-spacing: 0.28em;
+.loc-kicker {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: #b07a8a;
 }
-.venue-name {
+
+.loc-venue-name {
+  margin-top: 0.25rem;
   font-family: 'Playfair Display', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+  font-size: clamp(1.75rem, 4.2vw, 2.2rem);
   color: #5b3c55;
-  line-height: 1.1;
-  margin-top: 0.28rem;
+  line-height: 1.15;
 }
-.venue-address {
-  font-size: clamp(1rem, 2vw, 1.12rem);
-  color: #7c5c6d;
-  line-height: 1.6;
-  margin-top: 0.35rem;
+.loc-venue-name.small {
+  font-size: clamp(1.35rem, 3.2vw, 1.65rem);
 }
 
-.venue-divider {
+.loc-venue-address {
+  margin-top: 0.3rem;
+  font-size: 0.98rem;
+  color: #7c5c6d;
+  line-height: 1.5;
+}
+
+.loc-divider {
   width: 68px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212, 162, 76, .8), transparent);
-  margin: 1rem 0 0.9rem;
+  margin: 1rem auto;
+  background: linear-gradient(90deg, transparent, rgba(212, 162, 76, .85), transparent);
 }
 
-.venue-details {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  width: 100%;
+.loc-quote {
+  max-width: 420px;
+  margin: 0 auto;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  line-height: 1.65;
+  color: #6a4d5e;
 }
-.venue-details li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  align-items: baseline;
-  border-bottom: 1px dashed rgba(196, 164, 124, .3);
-  padding-bottom: 0.45rem;
-}
-.venue-details li:last-child { border-bottom: none; padding-bottom: 0; }
-.venue-details span {
-  font-size: 0.64rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #b07a8a;
-}
-.venue-details strong {
-  font-family: 'Cormorant Garamond', serif;
+.loc-quote em {
+  color: #a75d78;
   font-weight: 600;
-  font-size: 1.05rem;
-  color: #4f3c44;
-  text-align: right;
 }
 
-.map-btn {
-  margin-top: 1.3rem;
+.loc-meta {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  color: #9b7a87;
+  position: relative;
+  z-index: 3;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+}
+.loc-meta i { font-style: normal; color: #c4a47c; }
+/* Put white background under the bottom meta line, above the flower */
+.reception-card .loc-meta {
+  position: relative;
+  z-index: 5;                /* sits above the bottom-left flower */
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  color: #6b4a63;
-  text-decoration: none;
-  border: 1px solid rgba(196, 164, 124, .85);
+  justify-content: center;
+  padding: 0.42rem 1.15rem;
+  margin-top: 1.1rem;
+  background: rgba(255, 253, 249, .92);   /* soft white / cream pill */
   border-radius: 999px;
-  padding: 0.68rem 1.45rem;
-  transition: background .3s, color .3s, border-color .3s, transform .3s, box-shadow .3s;
-}
-.map-btn:hover {
-  background: #6f3f82;
-  color: #fff;
-  border-color: #6f3f82;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(111, 63, 130, .25);
+  box-shadow: 0 4px 14px rgba(120, 70, 90, .08);
+  backdrop-filter: blur(4px);
 }
 
-/* Arched map frame */
-.map-arch {
-  position: relative;
-  display: flex;
-  padding: 10px;
-  border-radius: clamp(110px, 20vw, 170px) clamp(110px, 20vw, 170px) 26px 26px;
-  background: linear-gradient(150deg, #fffdf9 0%, #fdf3f6 100%);
-  box-shadow: 0 22px 50px rgba(120, 70, 90, .12), 0 2px 0 rgba(255, 255, 255, .8) inset;
-  min-height: 340px;
-}
-.map-arch::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px dashed rgba(212, 162, 76, .55);
-  border-radius: clamp(105px, 19vw, 165px) clamp(105px, 19vw, 165px) 22px 22px;
+/* Keep the bottom-left flower behind the text layer */
+.reception-card .loc-ornament.bottom {
+  z-index: 1;
   pointer-events: none;
 }
-.map-clip {
+
+/* Ensure the rest of the card text stays above the flower too */
+.reception-card .venue-emblem,
+.reception-card .loc-kicker,
+.reception-card .loc-venue-name,
+.reception-card .loc-venue-address,
+.reception-card .loc-divider,
+.reception-card .loc-quote {
   position: relative;
-  flex: 1;
-  min-height: 320px;
-  border-radius: clamp(105px, 19vw, 162px) clamp(105px, 19vw, 162px) 18px 18px;
+  z-index: 3;
+}
+
+/* ---------- Map Card ---------- */
+.loc-map-frame {
+  margin-top: 1rem;
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #fffdf9 0%, #fdf3f6 100%);
+  border: 1px solid rgba(196, 164, 124, .42);
+  box-shadow: 0 10px 26px rgba(120, 70, 90, .08);
+}
+
+.loc-map-clip {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(196, 164, 124, .35);
   background: #f4ece8;
 }
-.map-clip iframe {
+.loc-map-clip iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
-  filter: saturate(.9) sepia(.06) contrast(.98);
+  filter: saturate(.92) sepia(.05) contrast(.98);
 }
 
-.map-arch .sparkle.s1 { top: 16%; right: 9%; z-index: 2; }
-.map-arch .sparkle.s2 { bottom: 14%; left: 8%; z-index: 2; }
+.loc-map-btn {
+  margin-top: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7d4a92, #6f3f82);
+  color: #fff;
+  text-decoration: none;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 26px rgba(111, 63, 130, .26);
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.loc-map-btn svg { width: 15px; height: 15px; }
+.loc-map-btn:hover {
+  background: linear-gradient(135deg, #6a3b7f, #5c316e);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(111, 63, 130, .32);
+}
+
+@media (max-width: 480px) {
+  .loc-map-clip { height: 185px; }
+  .loc-card { padding: 1.5rem 1.1rem; }
+}
 
 /* =========================================================
    RSVP FORM SECTION
@@ -1117,14 +1182,587 @@ button, input, textarea { font: inherit; }
 /* =========================================================
    DESKTOP — invitation stays a centred card
    ========================================================= */
+/* =========================================================
+   DESKTOP — invitation stays a centred card (wider on PC)
+   ========================================================= */
 @media (min-width: 900px) {
   .hero-section {
     padding: clamp(2rem, 4vh, 3.5rem) 1.5rem;
   }
 
   .card {
+    /* Wider than the mobile card, same height so it still fits */
+    width: 30em;
+    height: 48.75em;
+
     /* Every em-based measurement inside scales with this,
-       so the card keeps its original proportions. */
-    font-size: clamp(13px, min(1.6vw, 1.7vh), 24px);
+       so the card keeps its proportions. */
+    font-size: clamp(15px, min(1.6vw, 1.7vh), 24px);
   }
+
+  /* Keep the top arch proportional to the new width */
+  .border {
+    border-radius: 9.5em 9.5em 0 0;
+  }
+  .border::after {
+    border-radius: 9.125em 9.125em 0 0;
+  }
+}
+/* =========================================================
+   FLORAL DOUBLE-RING CALENDAR PANEL (keeps date ball intact)
+   ========================================================= */
+.cal-panel {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: clamp(2.4rem, 7vw, 3.8rem) clamp(1.6rem, 6vw, 2.8rem);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fffdf9 0%, #fdf6f1 60%, #fbf0ea 100%);
+  box-shadow: 0 18px 44px rgba(120, 70, 90, .10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: visible;
+}
+
+/* Double golden rings */
+.cal-panel::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border: 1.5px solid rgba(196, 164, 124, .72);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cal-panel::after {
+  content: "";
+  position: absolute;
+  inset: calc(4% + 8px);
+  border: 1px solid rgba(196, 164, 124, .42);
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Your flower PNGs at top-left and bottom-right */
+.cal-flower {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1 / 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 8px 16px rgba(180, 95, 125, .14));
+}
+.cal-flower.top-left {
+  top: -6%;
+  left: -8%;
+  background-image: url('Images/Wedding invitation (3).png');
+  animation: calSwayTop 6s ease-in-out infinite alternate;
+}
+.cal-flower.bottom-right {
+  bottom: -6%;
+  right: -8%;
+  width: 50%;
+  background-image: url('Images/Wedding invitation (1).png');
+  animation: calSwayBottom 6s ease-in-out infinite alternate;
+}
+
+@keyframes calSwayTop {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(4px, 5px) rotate(1.5deg); }
+}
+@keyframes calSwayBottom {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-4px, -5px) rotate(-1.5deg); }
+}
+
+/* Month / Year header */
+.cal-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 0 0.45rem;
+  border-bottom: none;
+  margin-bottom: 0.45rem;
+}
+.cal-month {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  color: #7a5870;
+  line-height: 1;
+}
+.cal-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.66rem, 1.5vw, 0.8rem);
+  letter-spacing: 0.14em;
+  color: #a58293;
+  text-transform: none;
+}
+
+/* Grid inside the ring */
+.cal-panel .cal-grid {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(0.1rem, 0.4vw, 0.28rem);
+}
+
+.cal-panel .dow {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.54rem, 1.15vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #6e5563;
+  padding: 0.1rem 0 0.3rem;
+}
+
+.cal-panel .day {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.7rem, 1.5vw, 0.92rem);
+  font-weight: 600;
+  color: #5c4351;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+  transition: background .3s, color .3s, transform .3s;
+}
+.cal-panel .day.empty { visibility: hidden; }
+.cal-panel .day:not(.empty):not(.highlight):hover {
+  background: rgba(233, 138, 169, .14);
+  transform: translateY(-1px);
+}
+
+/* Highlighted 20 — soft rose ball + small heart */
+.cal-panel .day.highlight {
+  color: #6b3a52;
+  font-weight: 700;
+  background: radial-gradient(circle at 35% 30%, #fff3f7 0%, #fbdfe8 55%, #f3c0d2 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(208, 132, 158, .65),
+    0 4px 10px rgba(190, 90, 125, .16);
+  animation: calDayPulse 2.8s ease-in-out infinite;
+  z-index: 1;
+}
+.cal-panel .day.highlight::after {
+  content: "";
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  width: 34%;
+  height: 34%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 31'%3E%3Cpath d='M16 28.8S2.8 19.4 2.8 10.6a7.7 7.7 0 0 1 13.2-5.4 7.7 7.7 0 0 1 13.2 5.4c0 8.8-13.2 18.2-13.2 18.2z' fill='%23d96e92'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+@keyframes calDayPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.07); }
+}
+
+/* Make sure the date ball column stays aligned */
+.calendar-layout {
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  .cal-panel {
+    width: min(360px, 100%);
+    padding: 2.2rem 1.4rem;
+  }
+  .cal-panel .cal-grid { width: 82%; }
+  .cal-flower { width: 42%; }
+  .cal-flower.bottom-right { width: 46%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-flower.top-left,
+  .cal-flower.bottom-right,
+  .cal-panel .day.highlight {
+    animation: none;
+  }
+}
+/* =========================================================
+   SITE-WIDE FLOATING PETALS & HEARTS (FALLING TOP → DOWN)
+   ========================================================= */
+.site-petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.site-petals .s-floater {
+  position: absolute;
+  top: -10vh;                 /* start above the screen */
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: siteFallDown var(--dur) linear var(--delay) infinite;
+}
+
+/* Soft rose petal */
+.site-petals .s-floater.petal {
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #ffe3ee 0%, #f3a9c2 55%, #df7b9c 100%);
+  box-shadow: 0 0 6px rgba(233, 138, 169, .32);
+}
+
+/* Tiny heart */
+.site-petals .s-floater.heart {
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 31'%3E%3Cpath d='M16 28.8S2.8 19.4 2.8 10.6a7.7 7.7 0 0 1 13.2-5.4 7.7 7.7 0 0 1 13.2 5.4c0 8.8-13.2 18.2-13.2 18.2z' fill='%23e58ba8'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 4px rgba(214, 110, 146, .22));
+}
+
+/* Top → Bottom fall with gentle side sway */
+@keyframes siteFallDown {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(.85);
+    opacity: 0;
+  }
+  10% {
+    opacity: .85;
+  }
+  50% {
+    transform: translate3d(var(--sway), 52vh, 0) rotate(160deg) scale(1.04);
+    opacity: .78;
+  }
+  88% {
+    opacity: .65;
+  }
+  100% {
+    transform: translate3d(calc(var(--sway) * -1), 115vh, 0) rotate(340deg) scale(.9);
+    opacity: 0;
+  }
+}
+
+/* Lighter motion on mobile */
+@media (max-width: 700px) {
+  .site-petals .s-floater {
+    animation-duration: calc(var(--dur) * 1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-petals {
+    display: none;
+  }
+}
+
+/* =========================================================
+   ENVELOPE OPENING INTRO (2-STAGE — FIXED POP-UP POSITION)
+   ========================================================= */
+body.env-locked {
+  overflow: hidden;
+}
+
+.env-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(900px 520px at 15% 10%, rgba(255, 228, 238, .85), transparent 65%),
+    radial-gradient(820px 540px at 85% 20%, rgba(255, 244, 224, .75), transparent 65%),
+    linear-gradient(180deg, #fdf7f2 0%, #fffaf2 55%, #f9eef1 100%);
+  transition: opacity .85s ease, visibility .85s ease, transform .85s ease;
+  overflow: hidden;
+}
+.env-intro.env-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.06);
+}
+
+/* Corner flowers */
+.env-floral {
+  position: absolute;
+  width: clamp(130px, 24vw, 240px);
+  aspect-ratio: 1 / 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 8px 16px rgba(180, 95, 125, .16));
+}
+.env-floral.top-left {
+  top: 4%;
+  left: 4%;
+  background-image: url('Images/Wedding invitation (3).png');
+  animation: driftTop 7s ease-in-out infinite alternate;
+}
+.env-floral.bottom-right {
+  bottom: 4%;
+  right: 4%;
+  background-image: url('Images/Wedding invitation (1).png');
+  animation: driftBottom 8s ease-in-out infinite alternate;
+}
+
+/* Stage wrapper */
+.env-stage {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- ENVELOPE ---------- */
+.env-envelope {
+  position: relative;
+  width: min(420px, 86vw);
+  aspect-ratio: 1.42 / 1;
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+  overflow: visible; /* critical: do not clip the popped card */
+}
+
+/* Back of envelope */
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #f7ead4 0%, #efdec2 100%);
+  box-shadow:
+    0 26px 60px rgba(90, 55, 65, .22),
+    0 4px 12px rgba(90, 55, 65, .10);
+  z-index: 1;
+}
+
+/* Card inside envelope */
+.env-inner-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translateY(25%);
+  width: min(290px, 62vw);
+  aspect-ratio: 0.82 / 1;
+  background: #fffdf8;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(90, 55, 65, .18);
+  z-index: 9;
+  padding: 10px;
+  transition: transform 1s cubic-bezier(.22, .8, .25, 1) .35s, opacity .45s ease .2s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Inner gold frame + content */
+.env-inner-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(196, 164, 124, .85);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.8rem;
+  background: #fffdf8;
+  overflow: hidden;
+}
+
+.env-heart-bg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 68%;
+  height: 68%;
+  background: radial-gradient(circle at 50% 50%, rgba(245, 214, 222, .75) 0%, rgba(245, 214, 222, .25) 60%, transparent 75%);
+  clip-path: path("M100 175 C100 175 20 120 20 65 C20 30 48 12 72 12 C88 12 98 22 100 34 C102 22 112 12 128 12 C152 12 180 30 180 65 C180 120 100 175 100 175 Z");
+  transform: scale(1.3);
+  opacity: .9;
+  pointer-events: none;
+}
+
+.env-invited-script {
+  position: relative;
+  z-index: 2;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  line-height: 1.2;
+  color: #9c7a4b;
+  margin-bottom: 0.75rem;
+}
+
+.env-open-btn {
+  position: relative;
+  z-index: 2;
+  padding: 0.55rem 1.15rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #b78a63, #9d704c);
+  color: #fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(130, 85, 50, .32);
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.env-open-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: linear-gradient(135deg, #a87a53, #8b603e);
+}
+
+/* Bottom pocket & folds */
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f3e4c9 0%, #ead8ba 100%);
+  clip-path: polygon(0 38%, 50% 68%, 100% 38%, 100% 100%, 0 100%);
+  z-index: 3;
+}
+.env-fold-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #f4e6cd 0%, #ebd9bd 100%);
+  clip-path: polygon(0 0, 50% 56%, 0 100%);
+  z-index: 4;
+  opacity: .92;
+}
+.env-fold-right {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(240deg, #f4e6cd 0%, #ebd9bd 100%);
+  clip-path: polygon(100% 0, 50% 56%, 100% 100%);
+  z-index: 4;
+  opacity: .92;
+}
+.env-fold-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f0e0c5 0%, #e7d4b4 100%);
+  clip-path: polygon(0 100%, 50% 58%, 100% 100%);
+  z-index: 5;
+  box-shadow: 0 -2px 10px rgba(110, 75, 55, .12);
+}
+.env-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f6e9d2 0%, #eedcc0 100%);
+  clip-path: polygon(0 0, 50% 56%, 100% 0);
+  z-index: 6;
+  transform-origin: top center;
+  transition: transform .9s cubic-bezier(.25, .8, .25, 1), z-index .01s .45s;
+}
+
+/* Wax Seal button */
+.env-wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  width: clamp(84px, 20vw, 112px);
+  aspect-ratio: 1 / 1;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 8;
+  filter: drop-shadow(0 10px 18px rgba(120, 55, 70, .32));
+  transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), opacity .45s ease;
+  animation: waxPulse 2.6s ease-in-out infinite;
+}
+.env-wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.08) rotate(3deg);
+}
+.wax-svg { width: 100%; height: 100%; display: block; }
+@keyframes waxPulse {
+  0%, 100% { filter: drop-shadow(0 10px 18px rgba(120, 55, 70, .32)); }
+  50%      { filter: drop-shadow(0 14px 26px rgba(160, 75, 95, .50)); }
+}
+
+/* Click Here hint */
+.env-click-hint {
+  margin-top: 2rem;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  color: #a85f73;
+  letter-spacing: 0.04em;
+  transition: opacity .4s ease;
+  animation: hintBreathe 2.4s ease-in-out infinite;
+}
+@keyframes hintBreathe {
+  0%, 100% { opacity: .65; }
+  50%      { opacity: 1; }
+}
+
+/* ---------- OPENED STATE ---------- */
+.env-intro.is-opened .env-wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.35) rotate(-12deg);
+  pointer-events: none;
+}
+.env-intro.is-opened .env-click-hint {
+  opacity: 0;
+}
+.env-intro.is-opened .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Card stays centered on screen, fully visible */
+.env-intro.is-opened .env-inner-card {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) translateY(-18%);
+  z-index: 12;
+}
+
+@media (max-width: 480px) {
+  .env-envelope { width: min(320px, 88vw); }
+  .env-inner-card { width: min(235px, 58vw); }
+  .env-invited-script { font-size: 1.18rem; }
+  .env-open-btn { font-size: 0.58rem; padding: 0.46rem 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .env-floral.top-left,
+  .env-floral.bottom-right,
+  .env-wax-seal,
+  .env-click-hint { animation: none; }
 }
