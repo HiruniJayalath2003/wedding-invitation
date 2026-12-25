@@ -1,6 +1,13 @@
+/* =========================================================
+   1. BASE
+   ========================================================= */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
 
 body {
   min-height: 100vh;
@@ -10,15 +17,22 @@ body {
     linear-gradient(180deg, #fbf5f0 0%, #fffaf2 45%, #f7eef1 100%);
   color: #3b3b3b;
   font-family: 'Cormorant Garamond', serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
 img, svg { display: block; max-width: 100%; }
 button, input, textarea { font: inherit; }
 
+main {
+  position: relative;
+  z-index: 1;
+  touch-action: pan-y;
+}
+
 /* =========================================================
-   HERO / INVITATION CARD (mobile-first)
+   2. HERO / INVITATION CARD
    ========================================================= */
 .hero-section {
   position: relative;
@@ -30,8 +44,25 @@ button, input, textarea { font: inherit; }
   padding: clamp(1.5rem, 4vh, 3rem) 1rem;
 }
 
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(700px, 80vw);
+  height: min(700px, 80vh);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%,
+              rgba(255, 219, 234, .55) 0%,
+              rgba(255, 240, 214, .28) 45%,
+              transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .card {
   position: relative;
+  z-index: 1;
   font-size: clamp(9px, 4vw, 16px);
   width: 25em;
   height: 48.75em;
@@ -41,7 +72,7 @@ button, input, textarea { font: inherit; }
   flex: 0 0 auto;
 }
 
-/* ---------- Flowers (drift) ---------- */
+/* Flowers */
 .flower {
   position: absolute;
   width: 16.25em;
@@ -77,7 +108,7 @@ button, input, textarea { font: inherit; }
   100% { transform: translate(-1.25em, -0.25em) rotate(2deg); }
 }
 
-/* ---------- Border (lengthened) ---------- */
+/* Border */
 .border {
   position: absolute;
   top: 3.75em;
@@ -100,7 +131,7 @@ button, input, textarea { font: inherit; }
 @keyframes borderFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes borderPulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
 
-/* ---------- Card Content ---------- */
+/* Content */
 .content {
   position: absolute;
   inset: 0;
@@ -180,7 +211,7 @@ button, input, textarea { font: inherit; }
 .rsvp:hover { background: #55306a; transform: scale(1.06); }
 
 /* =========================================================
-   SHARED SECTION HEADERS
+   3. SHARED HEADERS
    ========================================================= */
 .eyebrow {
   font-family: 'Cormorant Garamond', serif;
@@ -190,7 +221,6 @@ button, input, textarea { font: inherit; }
   color: #b07a8a;
   margin-bottom: 0.8rem;
 }
-
 .section-title {
   font-family: 'Playfair Display', serif;
   font-style: italic;
@@ -200,7 +230,6 @@ button, input, textarea { font: inherit; }
   line-height: 1.1;
 }
 .section-title em { color: #c4a47c; font-style: italic; }
-
 .section-sub {
   margin-top: 0.7rem;
   font-size: clamp(0.95rem, 2vw, 1.1rem);
@@ -210,7 +239,7 @@ button, input, textarea { font: inherit; }
 .section-sub .dot { color: #c4a47c; margin: 0 0.35em; }
 
 /* =========================================================
-   CREATIVE CALENDAR SECTION
+   4. CALENDAR SECTION (FLORAL DOUBLE-RING)
    ========================================================= */
 .calendar-section {
   position: relative;
@@ -218,7 +247,6 @@ button, input, textarea { font: inherit; }
   display: flex;
   justify-content: center;
 }
-
 .calendar-inner { width: min(820px, 100%); text-align: center; }
 
 .calendar-layout {
@@ -232,106 +260,163 @@ button, input, textarea { font: inherit; }
 
 .cal-panel {
   position: relative;
-  padding: clamp(1.3rem, 2.5vw, 1.9rem) clamp(1rem, 2.2vw, 1.7rem) clamp(1.5rem, 2.8vw, 2rem);
-  border-radius: 26px;
-  background: linear-gradient(150deg, #fffdf9 0%, #fdf3f6 100%);
-  box-shadow: 0 22px 50px rgba(120, 70, 90, .12), 0 2px 0 rgba(255, 255, 255, .8) inset;
+  width: min(420px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: clamp(2.4rem, 7vw, 3.8rem) clamp(1.6rem, 6vw, 2.8rem);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fffdf9 0%, #fdf6f1 60%, #fbf0ea 100%);
+  box-shadow: 0 18px 44px rgba(120, 70, 90, .10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: visible;
 }
 .cal-panel::before {
   content: "";
   position: absolute;
-  inset: 8px;
-  border: 1px dashed rgba(212, 162, 76, .55);
-  border-radius: 20px;
+  inset: 4%;
+  border: 1.5px solid rgba(196, 164, 124, .72);
+  border-radius: 50%;
   pointer-events: none;
 }
 .cal-panel::after {
   content: "";
   position: absolute;
-  top: -7px; left: 50%;
-  transform: translateX(-50%);
-  width: 14px; height: 14px;
+  inset: calc(4% + 8px);
+  border: 1px solid rgba(196, 164, 124, .42);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffd7e6, #e98aa9 70%);
-  box-shadow: 0 0 0 4px #fffdf9, 0 0 0 5px rgba(212, 162, 76, .45);
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.cal-flower {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1 / 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 8px 16px rgba(180, 95, 125, .14));
+}
+.cal-flower.top-left {
+  top: -6%;
+  left: -8%;
+  background-image: url('Images/Wedding invitation (3).png');
+  animation: calSwayTop 6s ease-in-out infinite alternate;
+}
+.cal-flower.bottom-right {
+  bottom: -6%;
+  right: -8%;
+  width: 50%;
+  background-image: url('Images/Wedding invitation (1).png');
+  animation: calSwayBottom 6s ease-in-out infinite alternate;
+}
+@keyframes calSwayTop {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(4px, 5px) rotate(1.5deg); }
+}
+@keyframes calSwayBottom {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-4px, -5px) rotate(-1.5deg); }
 }
 
 .cal-head {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  padding: 0 0.2rem 0.6rem;
-  border-bottom: 1px solid rgba(196, 164, 124, .35);
-  margin-bottom: 0.6rem;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 0 0.45rem;
+  border-bottom: none;
+  margin-bottom: 0.45rem;
 }
 .cal-month {
   font-family: 'Playfair Display', serif;
   font-style: italic;
-  font-size: clamp(1.5rem, 3vw, 1.9rem);
-  color: #6b4a63;
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  color: #7a5870;
+  line-height: 1;
 }
-.cal-year { font-size: 0.8rem; letter-spacing: 0.22em; color: #b07a8a; text-transform: uppercase; }
+.cal-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.66rem, 1.5vw, 0.8rem);
+  letter-spacing: 0.14em;
+  color: #a58293;
+  text-transform: none;
+}
 
-.cal-grid {
+.cal-panel .cal-grid {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: clamp(0.15rem, 0.5vw, 0.35rem);
+  gap: clamp(0.1rem, 0.4vw, 0.28rem);
 }
-.dow {
+.cal-panel .dow {
   text-align: center;
-  font-size: clamp(0.58rem, 1.2vw, 0.68rem);
-  letter-spacing: 0.12em;
-  color: #b08b98;
-  padding: 0.25rem 0 0.35rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.54rem, 1.15vw, 0.68rem);
   font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #6e5563;
+  padding: 0.1rem 0 0.3rem;
 }
-.day {
+.cal-panel .day {
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(0.78rem, 1.7vw, 1rem);
-  color: #4f3c44;
+  position: relative;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.7rem, 1.5vw, 0.92rem);
+  font-weight: 600;
+  color: #5c4351;
   border-radius: 50%;
   font-variant-numeric: tabular-nums;
-  position: relative;
   transition: background .3s, color .3s, transform .3s;
 }
-.day.empty { visibility: hidden; }
-.day:not(.empty):not(.highlight):hover { background: rgba(233, 138, 169, .12); transform: translateY(-1px); }
-
-.day.highlight {
-  color: #fff;
+.cal-panel .day.empty { visibility: hidden; }
+.cal-panel .day:not(.empty):not(.highlight):hover {
+  background: rgba(233, 138, 169, .14);
+  transform: translateY(-1px);
+}
+.cal-panel .day.highlight {
+  color: #6b3a52;
   font-weight: 700;
-  background: radial-gradient(circle at 35% 28%, #ffd9e7 0%, #ef9ab5 45%, #d96e92 100%);
+  background: radial-gradient(circle at 35% 30%, #fff3f7 0%, #fbdfe8 55%, #f3c0d2 100%);
   box-shadow:
-    0 0 0 3px #fffdf9,
-    0 0 0 5px rgba(212, 162, 76, .75),
-    0 10px 18px rgba(190, 90, 125, .32);
-  animation: highlightPulse 2.6s ease-in-out infinite;
+    0 0 0 1.5px rgba(208, 132, 158, .65),
+    0 4px 10px rgba(190, 90, 125, .16);
+  animation: calDayPulse 2.8s ease-in-out infinite;
   z-index: 1;
 }
-.day.highlight::after {
+.cal-panel .day.highlight::after {
   content: "";
   position: absolute;
-  bottom: -9px; left: 50%;
-  transform: translateX(-50%);
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: #d4a24c;
-  box-shadow: 0 0 0 2px #fffdf9;
+  top: 2%;
+  right: 2%;
+  width: 34%;
+  height: 34%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 31'%3E%3Cpath d='M16 28.8S2.8 19.4 2.8 10.6a7.7 7.7 0 0 1 13.2-5.4 7.7 7.7 0 0 1 13.2 5.4c0 8.8-13.2 18.2-13.2 18.2z' fill='%23d96e92'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
-@keyframes highlightPulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 3px #fffdf9, 0 0 0 5px rgba(212, 162, 76, .75), 0 10px 18px rgba(190, 90, 125, .32);
-  }
-  50% {
-    transform: scale(1.06);
-    box-shadow: 0 0 0 3px #fffdf9, 0 0 0 6px rgba(212, 162, 76, .45), 0 12px 22px rgba(190, 90, 125, .38);
-  }
+@keyframes calDayPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.07); }
 }
 
+/* Date medallion */
 .date-medallion { display: flex; justify-content: center; align-items: center; }
 .ring {
   position: relative;
@@ -379,6 +464,7 @@ button, input, textarea { font: inherit; }
 }
 .med-weekday { margin-top: 0.45rem; font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: #8e6f7d; padding-left: 0.28em; }
 .med-year { margin-top: 0.2rem; font-size: 0.78rem; letter-spacing: 0.3em; color: #c4a47c; padding-left: 0.3em; }
+
 .sparkle {
   position: absolute;
   width: 8px; height: 8px;
@@ -394,6 +480,7 @@ button, input, textarea { font: inherit; }
   50% { opacity: 1; transform: scale(1.25); }
 }
 
+/* Countdown */
 .countdown-wrap { margin-top: clamp(2rem, 4vw, 3rem); text-align: center; }
 .countdown-label { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: #b07a8a; margin-bottom: 0.9rem; }
 .countdown { display: flex; justify-content: center; gap: clamp(0.35rem, 1vw, 0.8rem); flex-wrap: wrap; }
@@ -443,8 +530,7 @@ button, input, textarea { font: inherit; }
 .add-cal svg { width: 16px; height: 16px; flex: 0 0 auto; }
 
 /* =========================================================
-/* =========================================================
-   LOCATION SECTION — CLEAN RECEPTION + MAP CARDS
+   5. LOCATION SECTION — CLEAN RECEPTION + MAP CARDS
    ========================================================= */
 .location-section {
   position: relative;
@@ -452,12 +538,10 @@ button, input, textarea { font: inherit; }
   display: flex;
   justify-content: center;
 }
-
 .location-inner {
   width: min(560px, 100%);
   text-align: center;
 }
-
 .loc-stack {
   margin-top: clamp(1.8rem, 4vw, 2.5rem);
   display: flex;
@@ -465,7 +549,6 @@ button, input, textarea { font: inherit; }
   gap: 1.4rem;
 }
 
-/* ---------- Pretty Card Base ---------- */
 .loc-card {
   position: relative;
   padding: clamp(1.8rem, 4.5vw, 2.4rem) clamp(1.3rem, 4vw, 2rem);
@@ -478,8 +561,6 @@ button, input, textarea { font: inherit; }
   text-align: center;
   overflow: hidden;
 }
-
-/* Inner dashed frame */
 .loc-card::before {
   content: "";
   position: absolute;
@@ -489,7 +570,6 @@ button, input, textarea { font: inherit; }
   pointer-events: none;
 }
 
-/* Subtle corner ornament placeholders (optional to replace with PNG) */
 .loc-ornament {
   position: absolute;
   pointer-events: none;
@@ -499,18 +579,13 @@ button, input, textarea { font: inherit; }
   top: 10px; right: 10px;
   width: 200px; height: 200px;
   background: url('Images/Wedding invitation (7).png') center/contain no-repeat;
-  border-radius: 0;
 }
 .loc-ornament.bottom {
   bottom: 10px; left: 10px;
   width: 200px; height: 200px;
   background: url('Images/Wedding invitation (8).png') center/contain no-repeat;
-  border-radius: 0;
 }
 
-
-
-/* Emblem */
 .venue-emblem {
   width: 40px;
   height: 40px;
@@ -536,7 +611,6 @@ button, input, textarea { font: inherit; }
   text-transform: uppercase;
   color: #b07a8a;
 }
-
 .loc-venue-name {
   margin-top: 0.25rem;
   font-family: 'Playfair Display', serif;
@@ -549,21 +623,18 @@ button, input, textarea { font: inherit; }
 .loc-venue-name.small {
   font-size: clamp(1.35rem, 3.2vw, 1.65rem);
 }
-
 .loc-venue-address {
   margin-top: 0.3rem;
   font-size: 0.98rem;
   color: #7c5c6d;
   line-height: 1.5;
 }
-
 .loc-divider {
   width: 68px;
   height: 1px;
   margin: 1rem auto;
   background: linear-gradient(90deg, transparent, rgba(212, 162, 76, .85), transparent);
 }
-
 .loc-quote {
   max-width: 420px;
   margin: 0 auto;
@@ -573,10 +644,7 @@ button, input, textarea { font: inherit; }
   line-height: 1.65;
   color: #6a4d5e;
 }
-.loc-quote em {
-  color: #a75d78;
-  font-weight: 600;
-}
+.loc-quote em { color: #a75d78; font-weight: 600; }
 
 .loc-meta {
   margin-top: 1rem;
@@ -591,32 +659,21 @@ button, input, textarea { font: inherit; }
   color: #9b7a87;
   position: relative;
   z-index: 3;
-  padding-left: 1.2rem;
-  padding-right: 1.2rem;
 }
 .loc-meta i { font-style: normal; color: #c4a47c; }
-/* Put white background under the bottom meta line, above the flower */
+
+/* Meta pill above flowers */
 .reception-card .loc-meta {
-  position: relative;
-  z-index: 5;                /* sits above the bottom-left flower */
+  z-index: 5;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   padding: 0.42rem 1.15rem;
   margin-top: 1.1rem;
-  background: rgba(255, 253, 249, .92);   /* soft white / cream pill */
+  background: rgba(255, 253, 249, .92);
   border-radius: 999px;
   box-shadow: 0 4px 14px rgba(120, 70, 90, .08);
   backdrop-filter: blur(4px);
 }
-
-/* Keep the bottom-left flower behind the text layer */
-.reception-card .loc-ornament.bottom {
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Ensure the rest of the card text stays above the flower too */
+.reception-card .loc-ornament.bottom { z-index: 1; }
 .reception-card .venue-emblem,
 .reception-card .loc-kicker,
 .reception-card .loc-venue-name,
@@ -627,7 +684,6 @@ button, input, textarea { font: inherit; }
   z-index: 3;
 }
 
-/* ---------- Map Card ---------- */
 .loc-map-frame {
   margin-top: 1rem;
   padding: 8px;
@@ -636,7 +692,6 @@ button, input, textarea { font: inherit; }
   border: 1px solid rgba(196, 164, 124, .42);
   box-shadow: 0 10px 26px rgba(120, 70, 90, .08);
 }
-
 .loc-map-clip {
   position: relative;
   width: 100%;
@@ -653,7 +708,6 @@ button, input, textarea { font: inherit; }
   border: 0;
   filter: saturate(.92) sepia(.05) contrast(.98);
 }
-
 .loc-map-btn {
   margin-top: 1.1rem;
   display: inline-flex;
@@ -680,13 +734,8 @@ button, input, textarea { font: inherit; }
   box-shadow: 0 16px 32px rgba(111, 63, 130, .32);
 }
 
-@media (max-width: 480px) {
-  .loc-map-clip { height: 185px; }
-  .loc-card { padding: 1.5rem 1.1rem; }
-}
-
 /* =========================================================
-   RSVP FORM SECTION
+   6. RSVP FORM SECTION
    ========================================================= */
 .rsvp-section {
   padding: clamp(3.5rem, 8vw, 6rem) 1.25rem clamp(3rem, 7vw, 5rem);
@@ -694,7 +743,6 @@ button, input, textarea { font: inherit; }
   justify-content: center;
   position: relative;
 }
-
 .rsvp-inner { width: min(720px, 100%); text-align: center; }
 
 .rsvp-form-card {
@@ -728,7 +776,6 @@ button, input, textarea { font: inherit; }
 }
 
 .form-body { position: relative; z-index: 1; }
-
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -771,7 +818,6 @@ button, input, textarea { font: inherit; }
 }
 .field textarea { resize: vertical; min-height: 112px; line-height: 1.5; }
 
-/* Attendance pills */
 .attend-group { display: flex; gap: 0.7rem; flex-wrap: wrap; }
 .attend-opt {
   position: relative;
@@ -790,11 +836,7 @@ button, input, textarea { font: inherit; }
   user-select: none;
 }
 .attend-opt:hover { transform: translateY(-1px); }
-.attend-opt input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
+.attend-opt input { position: absolute; opacity: 0; pointer-events: none; }
 .attend-opt .mark {
   width: 18px; height: 18px;
   border-radius: 50%;
@@ -823,7 +865,6 @@ button, input, textarea { font: inherit; }
   box-shadow: 0 8px 20px rgba(111, 63, 130, .14);
 }
 
-/* Guest stepper */
 .stepper {
   display: flex;
   align-items: center;
@@ -910,7 +951,6 @@ button, input, textarea { font: inherit; }
   letter-spacing: 0.02em;
 }
 
-/* Success state */
 .rsvp-success {
   display: none;
   text-align: center;
@@ -956,31 +996,6 @@ button, input, textarea { font: inherit; }
   line-height: 1.65;
   color: #7c5c6d;
 }
-.success-actions {
-  margin-top: 1.6rem;
-  display: flex;
-  justify-content: center;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-}
-.wa-again {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.5rem;
-  border-radius: 999px;
-  background: #6f3f82;
-  color: #fff;
-  text-decoration: none;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: background .3s, transform .3s;
-}
-.wa-again:hover { background: #55306a; transform: translateY(-2px); }
-
 .success-note {
   margin-top: 1rem;
   font-size: 0.8rem;
@@ -988,7 +1003,7 @@ button, input, textarea { font: inherit; }
 }
 
 /* =========================================================
-   CLOSING + FOOTER
+   7. CLOSING + FOOTER
    ========================================================= */
 .closing-line {
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
@@ -998,7 +1013,6 @@ button, input, textarea { font: inherit; }
   color: #7c5c6d;
   line-height: 1.7;
 }
-
 .footer {
   padding: 1.2rem 1rem 2.6rem;
   text-align: center;
@@ -1019,7 +1033,7 @@ button, input, textarea { font: inherit; }
 }
 
 /* =========================================================
-   SCROLL REVEAL
+   8. SCROLL REVEAL
    ========================================================= */
 .js .reveal {
   opacity: 0;
@@ -1029,113 +1043,8 @@ button, input, textarea { font: inherit; }
 .js .reveal.visible { opacity: 1; transform: none; }
 
 /* =========================================================
-   RESPONSIVE
+   9. HERO PETALS (around card)
    ========================================================= */
-@media (max-width: 700px) {
-  .calendar-layout { grid-template-columns: 1fr; gap: 2.3rem; }
-  .cal-panel { max-width: 420px; margin: 0 auto; width: 100%; }
-  .date-medallion { order: 2; }
-
-  .location-layout { grid-template-columns: 1fr; gap: 2rem; }
-  .map-arch { min-height: 300px; }
-  .map-clip { min-height: 280px; }
-}
-
-@media (max-width: 620px) {
-  .form-grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 420px) {
-  .hero-section { padding-left: 0.5rem; padding-right: 0.5rem; }
-  .calendar-section,
-  .location-section,
-  .rsvp-section { padding-left: 1rem; padding-right: 1rem; }
-  .ring::after { inset: -18px; }
-  .ring::before { inset: -11px; }
-  .attend-opt { flex-basis: 100%; }
-}
-
-/* =========================================================
-   DESKTOP — FULL-SCREEN INVITATION (not a small card)
-   ========================================================= */
-/* =========================================================
-   DESKTOP — invitation stays a centred card (not full-width)
-   ========================================================= */
-@media (min-width: 900px) {
-  .hero-section {
-    padding: clamp(2rem, 4vh, 3.5rem) 1.5rem;
-    align-items: center;
-  }
-
-  .card {
-    /* Reset the full-screen rules from the original stylesheet */
-    width: 25em;
-    height: 48.75em;
-    min-height: 0;
-    flex: 0 0 auto;
-    box-shadow: 0 1.2em 3.2em rgba(80, 40, 55, .14);
-    background: #fffaf2;
-
-    /* Scales everything inside (em-based) proportionally */
-    font-size: clamp(13px, min(1.6vw, 1.7vh), 24px);
-    display: block;
-  }
-
-  /* Restore absolute positioning of the inner layers,
-     since the original desktop block switched .content to relative */
-  .content {
-    position: absolute;
-    inset: 0;
-    width: auto;
-    max-width: none;
-    padding: 7em 4.375em 0;
-    margin: 0;
-  }
-
-  .border {
-    top: 3.75em;
-    left: 3em;
-    right: 2.375em;
-    bottom: 11em;
-    border-radius: 8.75em 8.75em 0 0;
-  }
-  .border::after {
-    inset: 0.375em;
-    border-radius: 8.375em 8.375em 0 0;
-  }
-
-  .flower.top {
-    width: 16.25em;
-    height: 16.25em;
-    top: -1.25em;
-    left: -1.875em;
-  }
-  .flower.bottom {
-    width: 18.75em;
-    height: 18.75em;
-    bottom: -1.25em;
-    right: -1.875em;
-  }
-}
-/* =========================================================
-   FLOATING PETALS & HEARTS (decor behind the card)
-   ========================================================= */
-.hero-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: min(700px, 80vw);
-  height: min(700px, 80vh);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%,
-              rgba(255, 219, 234, .55) 0%,
-              rgba(255, 240, 214, .28) 45%,
-              transparent 70%);
-  z-index: 0;
-  pointer-events: none;
-}
-
 .hero-petals {
   position: absolute;
   inset: 0;
@@ -1143,7 +1052,6 @@ button, input, textarea { font: inherit; }
   pointer-events: none;
   z-index: 0;
 }
-
 .floater {
   position: absolute;
   top: 100%;
@@ -1154,13 +1062,11 @@ button, input, textarea { font: inherit; }
   will-change: transform, opacity;
   animation: floatUp var(--dur) linear var(--delay) infinite;
 }
-
 .floater.petal {
   border-radius: 100% 0 100% 0;
   background: linear-gradient(135deg, #ffd9e7 0%, #f0a3bd 55%, #d96e92 100%);
   box-shadow: 0 0 8px rgba(233, 138, 169, .35);
 }
-
 .floater.heart {
   background-repeat: no-repeat;
   background-size: contain;
@@ -1168,7 +1074,6 @@ button, input, textarea { font: inherit; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 31'%3E%3Cpath d='M16 28.8S2.8 19.4 2.8 10.6a7.7 7.7 0 0 1 13.2-5.4 7.7 7.7 0 0 1 13.2 5.4c0 8.8-13.2 18.2-13.2 18.2z' fill='%23e58ba8'/%3E%3C/svg%3E");
   filter: drop-shadow(0 2px 4px rgba(214, 110, 146, .28));
 }
-
 @keyframes floatUp {
   0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(.85); opacity: 0; }
   12%  { opacity: .95; }
@@ -1177,249 +1082,27 @@ button, input, textarea { font: inherit; }
   100% { transform: translate3d(calc(var(--sway) * -1), -110vh, 0) rotate(340deg) scale(.9); opacity: 0; }
 }
 
-.card { z-index: 1; }
-
 /* =========================================================
-   DESKTOP — invitation stays a centred card
-   ========================================================= */
-/* =========================================================
-   DESKTOP — invitation stays a centred card (wider on PC)
-   ========================================================= */
-@media (min-width: 900px) {
-  .hero-section {
-    padding: clamp(2rem, 4vh, 3.5rem) 1.5rem;
-  }
-
-  .card {
-    /* Wider than the mobile card, same height so it still fits */
-    width: 30em;
-    height: 48.75em;
-
-    /* Every em-based measurement inside scales with this,
-       so the card keeps its proportions. */
-    font-size: clamp(15px, min(1.6vw, 1.7vh), 24px);
-  }
-
-  /* Keep the top arch proportional to the new width */
-  .border {
-    border-radius: 9.5em 9.5em 0 0;
-  }
-  .border::after {
-    border-radius: 9.125em 9.125em 0 0;
-  }
-}
-/* =========================================================
-   FLORAL DOUBLE-RING CALENDAR PANEL (keeps date ball intact)
-   ========================================================= */
-.cal-panel {
-  position: relative;
-  width: min(420px, 100%);
-  aspect-ratio: 1 / 1;
-  margin: 0 auto;
-  padding: clamp(2.4rem, 7vw, 3.8rem) clamp(1.6rem, 6vw, 2.8rem);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, #fffdf9 0%, #fdf6f1 60%, #fbf0ea 100%);
-  box-shadow: 0 18px 44px rgba(120, 70, 90, .10);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: visible;
-}
-
-/* Double golden rings */
-.cal-panel::before {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  border: 1.5px solid rgba(196, 164, 124, .72);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.cal-panel::after {
-  content: "";
-  position: absolute;
-  inset: calc(4% + 8px);
-  border: 1px solid rgba(196, 164, 124, .42);
-  border-radius: 50%;
-  background: none;
-  box-shadow: none;
-  pointer-events: none;
-}
-
-/* Your flower PNGs at top-left and bottom-right */
-.cal-flower {
-  position: absolute;
-  width: 46%;
-  aspect-ratio: 1 / 1;
-  background-size: contain;
-  background-repeat: no-repeat;
-  pointer-events: none;
-  z-index: 3;
-  filter: drop-shadow(0 8px 16px rgba(180, 95, 125, .14));
-}
-.cal-flower.top-left {
-  top: -6%;
-  left: -8%;
-  background-image: url('Images/Wedding invitation (3).png');
-  animation: calSwayTop 6s ease-in-out infinite alternate;
-}
-.cal-flower.bottom-right {
-  bottom: -6%;
-  right: -8%;
-  width: 50%;
-  background-image: url('Images/Wedding invitation (1).png');
-  animation: calSwayBottom 6s ease-in-out infinite alternate;
-}
-
-@keyframes calSwayTop {
-  0%   { transform: translate(0, 0) rotate(0deg); }
-  100% { transform: translate(4px, 5px) rotate(1.5deg); }
-}
-@keyframes calSwayBottom {
-  0%   { transform: translate(0, 0) rotate(0deg); }
-  100% { transform: translate(-4px, -5px) rotate(-1.5deg); }
-}
-
-/* Month / Year header */
-.cal-head {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 0 0 0.45rem;
-  border-bottom: none;
-  margin-bottom: 0.45rem;
-}
-.cal-month {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: clamp(1.45rem, 4vw, 1.9rem);
-  color: #7a5870;
-  line-height: 1;
-}
-.cal-year {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(0.66rem, 1.5vw, 0.8rem);
-  letter-spacing: 0.14em;
-  color: #a58293;
-  text-transform: none;
-}
-
-/* Grid inside the ring */
-.cal-panel .cal-grid {
-  position: relative;
-  z-index: 2;
-  width: 78%;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: clamp(0.1rem, 0.4vw, 0.28rem);
-}
-
-.cal-panel .dow {
-  text-align: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(0.54rem, 1.15vw, 0.68rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #6e5563;
-  padding: 0.1rem 0 0.3rem;
-}
-
-.cal-panel .day {
-  aspect-ratio: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(0.7rem, 1.5vw, 0.92rem);
-  font-weight: 600;
-  color: #5c4351;
-  border-radius: 50%;
-  font-variant-numeric: tabular-nums;
-  transition: background .3s, color .3s, transform .3s;
-}
-.cal-panel .day.empty { visibility: hidden; }
-.cal-panel .day:not(.empty):not(.highlight):hover {
-  background: rgba(233, 138, 169, .14);
-  transform: translateY(-1px);
-}
-
-/* Highlighted 20 — soft rose ball + small heart */
-.cal-panel .day.highlight {
-  color: #6b3a52;
-  font-weight: 700;
-  background: radial-gradient(circle at 35% 30%, #fff3f7 0%, #fbdfe8 55%, #f3c0d2 100%);
-  box-shadow:
-    0 0 0 1.5px rgba(208, 132, 158, .65),
-    0 4px 10px rgba(190, 90, 125, .16);
-  animation: calDayPulse 2.8s ease-in-out infinite;
-  z-index: 1;
-}
-.cal-panel .day.highlight::after {
-  content: "";
-  position: absolute;
-  top: 2%;
-  right: 2%;
-  width: 34%;
-  height: 34%;
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position: center;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 31'%3E%3Cpath d='M16 28.8S2.8 19.4 2.8 10.6a7.7 7.7 0 0 1 13.2-5.4 7.7 7.7 0 0 1 13.2 5.4c0 8.8-13.2 18.2-13.2 18.2z' fill='%23d96e92'/%3E%3C/svg%3E");
-  pointer-events: none;
-}
-@keyframes calDayPulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.07); }
-}
-
-/* Make sure the date ball column stays aligned */
-.calendar-layout {
-  align-items: center;
-}
-
-@media (max-width: 700px) {
-  .cal-panel {
-    width: min(360px, 100%);
-    padding: 2.2rem 1.4rem;
-  }
-  .cal-panel .cal-grid { width: 82%; }
-  .cal-flower { width: 42%; }
-  .cal-flower.bottom-right { width: 46%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cal-flower.top-left,
-  .cal-flower.bottom-right,
-  .cal-panel .day.highlight {
-    animation: none;
-  }
-}
-/* =========================================================
-   SITE-WIDE FLOATING PETALS & HEARTS (FALLING TOP → DOWN)
+   10. SITE-WIDE FALLING PETALS
    ========================================================= */
 .site-petals {
   position: fixed;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
   z-index: 0;
 }
-
-main {
-  position: relative;
-  z-index: 1;
+.site-petals .s-floater,
+.site-petals .s-floater * {
+  pointer-events: none !important;
+  touch-action: none;
 }
-
 .site-petals .s-floater {
   position: absolute;
-  top: -10vh;                 /* start above the screen */
+  top: -10vh;
   left: var(--x);
   width: var(--size);
   height: var(--size);
@@ -1427,15 +1110,11 @@ main {
   will-change: transform, opacity;
   animation: siteFallDown var(--dur) linear var(--delay) infinite;
 }
-
-/* Soft rose petal */
 .site-petals .s-floater.petal {
   border-radius: 100% 0 100% 0;
   background: linear-gradient(135deg, #ffe3ee 0%, #f3a9c2 55%, #df7b9c 100%);
   box-shadow: 0 0 6px rgba(233, 138, 169, .32);
 }
-
-/* Tiny heart */
 .site-petals .s-floater.heart {
   background-repeat: no-repeat;
   background-size: contain;
@@ -1443,47 +1122,21 @@ main {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 31'%3E%3Cpath d='M16 28.8S2.8 19.4 2.8 10.6a7.7 7.7 0 0 1 13.2-5.4 7.7 7.7 0 0 1 13.2 5.4c0 8.8-13.2 18.2-13.2 18.2z' fill='%23e58ba8'/%3E%3C/svg%3E");
   filter: drop-shadow(0 2px 4px rgba(214, 110, 146, .22));
 }
-
-/* Top → Bottom fall with gentle side sway */
 @keyframes siteFallDown {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(.85);
-    opacity: 0;
-  }
-  10% {
-    opacity: .85;
-  }
-  50% {
-    transform: translate3d(var(--sway), 52vh, 0) rotate(160deg) scale(1.04);
-    opacity: .78;
-  }
-  88% {
-    opacity: .65;
-  }
-  100% {
-    transform: translate3d(calc(var(--sway) * -1), 115vh, 0) rotate(340deg) scale(.9);
-    opacity: 0;
-  }
-}
-
-/* Lighter motion on mobile */
-@media (max-width: 700px) {
-  .site-petals .s-floater {
-    animation-duration: calc(var(--dur) * 1.25);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-petals {
-    display: none;
-  }
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(.85); opacity: 0; }
+  10%  { opacity: .85; }
+  50%  { transform: translate3d(var(--sway), 52vh, 0) rotate(160deg) scale(1.04); opacity: .78; }
+  88%  { opacity: .65; }
+  100% { transform: translate3d(calc(var(--sway) * -1), 115vh, 0) rotate(340deg) scale(.9); opacity: 0; }
 }
 
 /* =========================================================
-   ENVELOPE OPENING INTRO (2-STAGE — FIXED POP-UP POSITION)
+   11. ENVELOPE OPENING INTRO
    ========================================================= */
 body.env-locked {
   overflow: hidden;
+  position: fixed;
+  width: 100%;
 }
 
 .env-intro {
@@ -1508,7 +1161,6 @@ body.env-locked {
   transform: scale(1.06);
 }
 
-/* Corner flowers */
 .env-floral {
   position: absolute;
   width: clamp(130px, 24vw, 240px);
@@ -1532,7 +1184,6 @@ body.env-locked {
   animation: driftBottom 8s ease-in-out infinite alternate;
 }
 
-/* Stage wrapper */
 .env-stage {
   position: relative;
   z-index: 4;
@@ -1542,7 +1193,6 @@ body.env-locked {
   justify-content: center;
 }
 
-/* ---------- ENVELOPE ---------- */
 .env-envelope {
   position: relative;
   width: min(420px, 86vw);
@@ -1550,10 +1200,9 @@ body.env-locked {
   perspective: 1200px;
   cursor: pointer;
   outline: none;
-  overflow: visible; /* critical: do not clip the popped card */
+  overflow: visible;
 }
 
-/* Back of envelope */
 .env-back {
   position: absolute;
   inset: 0;
@@ -1565,7 +1214,6 @@ body.env-locked {
   z-index: 1;
 }
 
-/* Card inside envelope */
 .env-inner-card {
   position: absolute;
   left: 50%;
@@ -1583,7 +1231,6 @@ body.env-locked {
   pointer-events: none;
 }
 
-/* Inner gold frame + content */
 .env-inner-frame {
   position: relative;
   width: 100%;
@@ -1646,7 +1293,6 @@ body.env-locked {
   background: linear-gradient(135deg, #a87a53, #8b603e);
 }
 
-/* Bottom pocket & folds */
 .env-pocket {
   position: absolute;
   inset: 0;
@@ -1689,7 +1335,6 @@ body.env-locked {
   transition: transform .9s cubic-bezier(.25, .8, .25, 1), z-index .01s .45s;
 }
 
-/* Wax Seal button */
 .env-wax-seal {
   position: absolute;
   left: 50%;
@@ -1715,7 +1360,6 @@ body.env-locked {
   50%      { filter: drop-shadow(0 14px 26px rgba(160, 75, 95, .50)); }
 }
 
-/* Click Here hint */
 .env-click-hint {
   margin-top: 2rem;
   font-family: 'Lora', serif;
@@ -1731,21 +1375,16 @@ body.env-locked {
   50%      { opacity: 1; }
 }
 
-/* ---------- OPENED STATE ---------- */
 .env-intro.is-opened .env-wax-seal {
   opacity: 0;
   transform: translate(-50%, -50%) scale(1.35) rotate(-12deg);
   pointer-events: none;
 }
-.env-intro.is-opened .env-click-hint {
-  opacity: 0;
-}
+.env-intro.is-opened .env-click-hint { opacity: 0; }
 .env-intro.is-opened .env-flap {
   transform: rotateX(180deg);
   z-index: 1;
 }
-
-/* Card stays centered on screen, fully visible */
 .env-intro.is-opened .env-inner-card {
   opacity: 1;
   pointer-events: auto;
@@ -1753,16 +1392,119 @@ body.env-locked {
   z-index: 12;
 }
 
+/* =========================================================
+   12. RESPONSIVE
+   ========================================================= */
+@media (max-width: 700px) {
+  .calendar-layout { grid-template-columns: 1fr; gap: 2.3rem; }
+  .cal-panel { width: min(360px, 100%); padding: 2.2rem 1.4rem; }
+  .cal-panel .cal-grid { width: 82%; }
+  .cal-flower { width: 42%; }
+  .cal-flower.bottom-right { width: 46%; }
+  .date-medallion { order: 2; }
+
+  .site-petals .s-floater {
+    animation-duration: calc(var(--dur) * 1.25);
+  }
+}
+
+@media (max-width: 620px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  /* Optional: hide site petals on small screens for smooth scrolling */
+  .site-petals { display: none; }
+}
+
 @media (max-width: 480px) {
+  .loc-map-clip { height: 185px; }
+  .loc-card { padding: 1.5rem 1.1rem; }
+
   .env-envelope { width: min(320px, 88vw); }
   .env-inner-card { width: min(235px, 58vw); }
   .env-invited-script { font-size: 1.18rem; }
   .env-open-btn { font-size: 0.58rem; padding: 0.46rem 0.85rem; }
 }
 
+@media (max-width: 420px) {
+  .hero-section { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .calendar-section,
+  .location-section,
+  .rsvp-section { padding-left: 1rem; padding-right: 1rem; }
+  .ring::after { inset: -18px; }
+  .ring::before { inset: -11px; }
+  .attend-opt { flex-basis: 100%; }
+}
+
+/* =========================================================
+   13. DESKTOP — CENTERED CARD
+   ========================================================= */
+@media (min-width: 900px) {
+  .hero-section {
+    padding: clamp(2rem, 4vh, 3.5rem) 1.5rem;
+    align-items: center;
+  }
+
+  .card {
+    width: 30em;
+    height: 48.75em;
+    min-height: 0;
+    flex: 0 0 auto;
+    box-shadow: 0 1.2em 3.2em rgba(80, 40, 55, .14);
+    background: #fffaf2;
+    font-size: clamp(15px, min(1.6vw, 1.7vh), 24px);
+    display: block;
+  }
+
+  .content {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    max-width: none;
+    padding: 7em 4.375em 0;
+    margin: 0;
+  }
+
+  .border {
+    top: 3.75em;
+    left: 3em;
+    right: 2.375em;
+    bottom: 11em;
+    border-radius: 9.5em 9.5em 0 0;
+  }
+  .border::after {
+    inset: 0.375em;
+    border-radius: 9.125em 9.125em 0 0;
+  }
+
+  .flower.top {
+    width: 16.25em;
+    height: 16.25em;
+    top: -1.25em;
+    left: -1.875em;
+  }
+  .flower.bottom {
+    width: 18.75em;
+    height: 18.75em;
+    bottom: -1.25em;
+    right: -1.875em;
+  }
+}
+
+/* =========================================================
+   14. REDUCED MOTION
+   ========================================================= */
 @media (prefers-reduced-motion: reduce) {
+  .site-petals { display: none; }
+
+  .cal-flower.top-left,
+  .cal-flower.bottom-right,
+  .cal-panel .day.highlight,
   .env-floral.top-left,
   .env-floral.bottom-right,
   .env-wax-seal,
-  .env-click-hint { animation: none; }
+  .env-click-hint {
+    animation: none;
+  }
 }

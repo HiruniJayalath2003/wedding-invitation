@@ -1,5 +1,5 @@
 /* ============================================================
-   ⚙️  CONFIG — GOOGLE FORM RSVP
+   ⚙️ CONFIG — GOOGLE FORM RSVP
    ============================================================ */
 const RSVP_CONFIG = {
   googleForm: {
@@ -13,13 +13,14 @@ const RSVP_CONFIG = {
       message:   'entry.1166630817'
     },
 
-    // Exact option text from your Google Form
     attendingYesValue: 'Joyfully accepts',
     attendingNoValue:  'Regretfully declines'
   }
 };
 
-/* ---------- Calendar grid for May 2027 ---------- */
+/* ============================================================
+   📅 CALENDAR GRID — MAY 2027
+   ============================================================ */
 (function buildCalendar() {
   const grid = document.getElementById('calGrid');
   if (!grid) return;
@@ -58,8 +59,7 @@ const RSVP_CONFIG = {
     grid.appendChild(el);
   }
 
-  const total = firstDay + daysInMonth;
-  const remainder = total % 7;
+  const remainder = (firstDay + daysInMonth) % 7;
   if (remainder !== 0) {
     for (let i = 0; i < 7 - remainder; i++) {
       const el = document.createElement('div');
@@ -70,13 +70,15 @@ const RSVP_CONFIG = {
   }
 })();
 
-/* ---------- Countdown ---------- */
+/* ============================================================
+   ⏳ COUNTDOWN
+   ============================================================ */
 (function countdown() {
   const target = new Date('2027-05-20T11:00:00+05:30').getTime();
-  const daysEl = document.getElementById('cdDays');
+  const daysEl  = document.getElementById('cdDays');
   const hoursEl = document.getElementById('cdHours');
-  const minsEl = document.getElementById('cdMins');
-  const secsEl = document.getElementById('cdSecs');
+  const minsEl  = document.getElementById('cdMins');
+  const secsEl  = document.getElementById('cdSecs');
 
   if (!daysEl) return;
 
@@ -112,14 +114,15 @@ const RSVP_CONFIG = {
   setInterval(tick, 1000);
 })();
 
-/* ---------- Add to Calendar (.ics download) ---------- */
+/* ============================================================
+   📆 ADD TO CALENDAR (.ics)
+   ============================================================ */
 (function addToCalendar() {
   const btn = document.getElementById('addCal');
   if (!btn) return;
 
-  function toICSDate(date) {
-    return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-  }
+  const toICSDate = date =>
+    date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
   btn.addEventListener('click', () => {
     const ics = [
@@ -151,7 +154,9 @@ const RSVP_CONFIG = {
   });
 })();
 
-/* ---------- Smooth scroll for RSVP buttons ---------- */
+/* ============================================================
+   🔗 SMOOTH SCROLL
+   ============================================================ */
 document.querySelectorAll('[data-scroll]').forEach(btn => {
   btn.addEventListener('click', () => {
     const target = document.getElementById(btn.dataset.scroll);
@@ -160,7 +165,7 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
 });
 
 /* ============================================================
-   RSVP FORM LOGIC — GOOGLE FORMS ONLY
+   💌 RSVP FORM — GOOGLE FORMS
    ============================================================ */
 (function rsvpForm() {
   const form = document.getElementById('rsvpForm');
@@ -177,11 +182,9 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
   const successName  = document.getElementById('successName');
   const successMsg   = document.getElementById('successMessage');
   const successNote  = document.getElementById('successNote');
-  const waAgain      = document.getElementById('waAgain');
 
   const attendingRadios = form.querySelectorAll('input[name="attending"]');
 
-  /* Hidden iframe target for Google Form POST */
   function ensureHiddenIframe() {
     let iframe = document.getElementById('gformTarget');
     if (!iframe) {
@@ -218,7 +221,6 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
   attendingRadios.forEach(r => r.addEventListener('change', syncAttendingUI));
   syncAttendingUI();
 
-  /* Guest stepper */
   document.querySelectorAll('.step-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       let v = parseInt(guestsInput.value || '1', 10);
@@ -240,7 +242,6 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
   function submitToGoogleForm(data) {
     const cfg = RSVP_CONFIG.googleForm || {};
     const url = (cfg.formResponseUrl || '').trim();
-
     if (!url) return Promise.resolve({ ok: false });
 
     ensureHiddenIframe();
@@ -307,19 +308,16 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
       guests = 0;
     }
 
-    const data = { name, attending, guests, message };
-
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
     let result = { ok: false };
     try {
-      result = await submitToGoogleForm(data);
-    } catch (err) {
+      result = await submitToGoogleForm({ name, attending, guests, message });
+    } catch {
       result = { ok: false };
     }
 
-    /* Allow the hidden iframe POST to complete */
     await new Promise(resolve => setTimeout(resolve, 600));
 
     form.style.display = 'none';
@@ -341,15 +339,12 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
         ? 'Your response has been recorded automatically.'
         : 'Something went wrong. Please try again.';
     }
-
-    /* Hide the old WhatsApp button if it still exists in the HTML */
-    if (waAgain) {
-      waAgain.style.display = 'none';
-    }
   });
 })();
 
-/* ---------- Scroll reveal ---------- */
+/* ============================================================
+   ✨ SCROLL REVEAL
+   ============================================================ */
 (function revealOnScroll() {
   const items = document.querySelectorAll('.reveal');
   if (!items.length) return;
@@ -359,7 +354,7 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
     return;
   }
 
-  const io = new IntersectionObserver((entries) => {
+  const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
@@ -371,7 +366,9 @@ document.querySelectorAll('[data-scroll]').forEach(btn => {
   items.forEach(el => io.observe(el));
 })();
 
-/* ---------- Replay card animations on double-click ---------- */
+/* ============================================================
+   🔁 REPLAY HERO CARD ANIMATION ON DOUBLE-CLICK
+   ============================================================ */
 document.querySelector('.card')?.addEventListener('dblclick', () => {
   document.querySelectorAll('.card *').forEach(el => {
     el.style.animation = 'none';
@@ -380,43 +377,16 @@ document.querySelector('.card')?.addEventListener('dblclick', () => {
   });
 });
 
-/* ---------- Floating petals & hearts around the hero card ---------- */
-(function heroPetals() {
-  const host = document.querySelector('.hero-petals');
-  if (!host) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const isSmall = window.matchMedia('(max-width: 899px)').matches;
-  const count = isSmall ? 12 : 26;
+/* ============================================================
+   🌸 FLOATING PETALS & HEARTS (FALLING)
+   ============================================================ */
+function createPetals(host, count, className) {
+  if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const rand = (min, max) => Math.random() * (max - min) + min;
 
   for (let i = 0; i < count; i++) {
     const el = document.createElement('span');
-    el.className = 'floater ' + (Math.random() < 0.35 ? 'heart' : 'petal');
-
-    el.style.setProperty('--x', rand(0, 100).toFixed(2) + '%');
-    el.style.setProperty('--size', rand(9, 20).toFixed(1) + 'px');
-    el.style.setProperty('--dur', rand(15, 26).toFixed(1) + 's');
-    el.style.setProperty('--delay', (-rand(0, 26)).toFixed(1) + 's');
-    el.style.setProperty('--sway', rand(2, 7).toFixed(1) + 'vh');
-
-    host.appendChild(el);
-  }
-})();
-/* ---------- Site-wide floating petals & hearts ---------- */
-(function sitePetals() {
-  const host = document.getElementById('sitePetals');
-  if (!host) return;
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const isSmall = window.matchMedia('(max-width: 700px)').matches;
-  const count = isSmall ? 10 : 22;
-  const rand = (min, max) => Math.random() * (max - min) + min;
-
-  for (let i = 0; i < count; i++) {
-    const el = document.createElement('span');
-    el.className = 's-floater ' + (Math.random() < 0.3 ? 'heart' : 'petal');
+    el.className = `${className} ${Math.random() < 0.3 ? 'heart' : 'petal'}`;
 
     el.style.setProperty('--x', rand(0, 100).toFixed(2) + '%');
     el.style.setProperty('--size', rand(8, 18).toFixed(1) + 'px');
@@ -426,21 +396,29 @@ document.querySelector('.card')?.addEventListener('dblclick', () => {
 
     host.appendChild(el);
   }
+}
+
+(function initPetals() {
+  const isSmall = window.matchMedia('(max-width: 700px)').matches;
+
+  createPetals(document.querySelector('.hero-petals'), isSmall ? 12 : 26, 'floater');
+  createPetals(document.getElementById('sitePetals'), isSmall ? 10 : 22, 's-floater');
 })();
 
 /* ============================================================
-   ENVELOPE OPENING INTRO
+   💌 ENVELOPE INTRO
    ============================================================ */
 (function envelopeIntro() {
-  const intro = document.getElementById('envIntro');
+  const intro   = document.getElementById('envIntro');
   if (!intro) return;
 
   const waxSeal = document.getElementById('envWaxSeal');
   const envelope = document.getElementById('envEnvelope');
   const openBtn = document.getElementById('envOpenInvitation');
 
-  // Lock scroll while intro is showing
   document.body.classList.add('env-locked');
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
 
   function openEnvelope() {
     if (intro.classList.contains('is-opened')) return;
@@ -450,13 +428,11 @@ document.querySelector('.card')?.addEventListener('dblclick', () => {
   function enterInvitation() {
     intro.classList.add('env-hidden');
     document.body.classList.remove('env-locked');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    document.body.style.position = '';
 
-    // Remove overlay after transition so it never blocks interaction
-    setTimeout(() => {
-      intro.remove();
-    }, 950);
-
-    // Smoothly scroll to top of invitation
+    setTimeout(() => intro.remove(), 950);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
@@ -465,12 +441,10 @@ document.querySelector('.card')?.addEventListener('dblclick', () => {
     openEnvelope();
   });
 
-  // Clicking anywhere on closed envelope also opens it
   envelope?.addEventListener('click', () => {
     if (!intro.classList.contains('is-opened')) openEnvelope();
   });
 
-  // Keyboard support on envelope
   envelope?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -478,7 +452,6 @@ document.querySelector('.card')?.addEventListener('dblclick', () => {
     }
   });
 
-  // Stage 2 -> enter main invitation
   openBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     enterInvitation();
