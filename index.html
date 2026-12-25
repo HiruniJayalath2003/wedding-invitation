@@ -6,6 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaushalya &amp; Dilini — Wedding Invitation</title>
 
+  <link rel="icon" type="image/png" href="Images/favicon.png">
+  <link rel="apple-touch-icon" href="Images/favicon.png">
+
+  <!-- Social Media Cover Image -->
+  <meta property="og:title" content="Kaushalya & Dilini — Wedding Invitation">
+  <meta property="og:description" content="You're Invited! Click to open our wedding invitation.">
+  <meta property="og:image" content="https://wedding-invitation-five-snowy-73.vercel.app/Images/og-cover.png">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://YOUR-VERCEL-LINK.vercel.app/Images/og-cover.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -16,6 +28,8 @@
 
   <!-- Adds the .js class early so scroll-reveal styles apply without flashing -->
   <script>document.documentElement.classList.add('js');</script>
+
+
 </head>
 
 <body>
@@ -32,7 +46,8 @@
 
     <!-- STAGE 1: Closed Envelope with Wax Seal -->
     <div class="env-stage env-stage-closed" id="envStageClosed">
-      <div class="env-envelope" id="envEnvelope" tabindex="0" role="button" aria-label="Click wax seal to open envelope">
+      <div class="env-envelope" id="envEnvelope" tabindex="0" role="button"
+        aria-label="Click wax seal to open envelope">
         <!-- Back -->
         <div class="env-back"></div>
 
@@ -55,42 +70,38 @@
         <div class="env-fold-right"></div>
         <div class="env-fold-bottom"></div>
 
-               <!-- Top flap -->
+        <!-- Top flap -->
         <div class="env-flap">
           <span class="env-flap-monogram" aria-hidden="true">K &amp; D</span>
         </div>
 
         <!-- Wax Seal -->
-                <!-- Wax Seal -->
+        <!-- Wax Seal -->
         <button class="env-wax-seal" id="envWaxSeal" type="button" aria-label="Break wax seal">
           <svg viewBox="0 0 120 120" class="wax-svg" aria-hidden="true">
             <defs>
               <radialGradient id="waxGrad" cx="38%" cy="32%" r="70%">
-                <stop offset="0%" stop-color="#e7a1ab"/>
-                <stop offset="55%" stop-color="#cb7886"/>
-                <stop offset="100%" stop-color="#a55566"/>
+                <stop offset="0%" stop-color="#e7a1ab" />
+                <stop offset="55%" stop-color="#cb7886" />
+                <stop offset="100%" stop-color="#a55566" />
               </radialGradient>
             </defs>
 
             <!-- Scalloped wax base -->
-            <path d="M60 6c8 0 13 6 20 8 8 2 16 0 22 6s4 14 8 21 10 11 10 19-6 13-10 20-2 15-8 21-14 4-22 6c-7 2-12 8-20 8s-13-6-20-8c-8-2-16 0-22-6s-4-14-8-21-10-11-10-19 6-13 10-20 2-15 8-21 14-4 22-6c7-2 12-8 20-8z"
-                  fill="url(#waxGrad)" stroke="#934656" stroke-width="2"/>
+            <path
+              d="M60 6c8 0 13 6 20 8 8 2 16 0 22 6s4 14 8 21 10 11 10 19-6 13-10 20-2 15-8 21-14 4-22 6c-7 2-12 8-20 8s-13-6-20-8c-8-2-16 0-22-6s-4-14-8-21-10-11-10-19 6-13 10-20 2-15 8-21 14-4 22-6c7-2 12-8 20-8z"
+              fill="url(#waxGrad)" stroke="#934656" stroke-width="2" />
 
             <!-- Inner rings -->
-            <circle cx="60" cy="60" r="39" fill="none" stroke="#f6d3d8" stroke-width="1.6" stroke-dasharray="2.5 3.5" opacity=".85"/>
-            <circle cx="60" cy="60" r="32" fill="none" stroke="#f6d3d8" stroke-width="1.2" opacity=".7"/>
+            <circle cx="60" cy="60" r="39" fill="none" stroke="#f6d3d8" stroke-width="1.6" stroke-dasharray="2.5 3.5"
+              opacity=".85" />
+            <circle cx="60" cy="60" r="32" fill="none" stroke="#f6d3d8" stroke-width="1.2" opacity=".7" />
 
-       
+
             <!-- Engraved initials: K & D -->
-            <text x="60" y="64"
-                  text-anchor="middle"
-                  dominant-baseline="middle"
-                  font-family="'Playfair Display', 'Cormorant Garamond', Georgia, serif"
-                  font-style="italic"
-                  font-weight="600"
-                  font-size="22"
-                  fill="#fff0f2"
-                  letter-spacing="1">
+            <text x="60" y="64" text-anchor="middle" dominant-baseline="middle"
+              font-family="'Playfair Display', 'Cormorant Garamond', Georgia, serif" font-style="italic"
+              font-weight="600" font-size="22" fill="#fff0f2" letter-spacing="1">
               K &amp; D
             </text>
           </svg>
@@ -213,9 +224,10 @@
             <span class="loc-ornament bottom" aria-hidden="true"></span>
 
             <span class="venue-emblem" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
-                <circle cx="12" cy="10" r="2.4"/>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.4" />
               </svg>
             </span>
 
@@ -226,7 +238,8 @@
             <div class="loc-divider" aria-hidden="true"></div>
 
             <p class="loc-quote">
-              “Where the Bolgoda waters mirror the pastel sky and gentle breezes whisper of forever — <em>Paradise Inn</em> is where our next chapter begins.”
+              “Where the Bolgoda waters mirror the pastel sky and gentle breezes whisper of forever — <em>Paradise
+                Inn</em> is where our next chapter begins.”
             </p>
 
             <div class="loc-meta">
@@ -247,25 +260,18 @@
 
             <div class="loc-map-frame">
               <div class="loc-map-clip">
-                <iframe
-                  title="Map to Paradise Inn, Bolgoda"
-                  src="https://www.google.com/maps?q=Paradise+Inn+Bolgoda&output=embed"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  allowfullscreen
-                ></iframe>
+                <iframe title="Map to Paradise Inn, Bolgoda"
+                  src="https://www.google.com/maps?q=Paradise+Inn+Bolgoda&output=embed" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
               </div>
             </div>
 
-            <a
-              class="loc-map-btn"
-              href="https://www.google.com/maps/search/?api=1&query=Paradise+Inn+Bolgoda"
-              target="_blank"
-              rel="noopener"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
-                <circle cx="12" cy="10" r="2.2"/>
+            <a class="loc-map-btn" href="https://www.google.com/maps/search/?api=1&query=Paradise+Inn+Bolgoda"
+              target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.2" />
               </svg>
               Open in Google Maps
             </a>
